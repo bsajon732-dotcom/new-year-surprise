@@ -123,3 +123,40 @@ async function copyLink(){
 </script>
 </body>
   </html>
+  <style>
+/* Floating hearts and glowing stars */
+.magic-heart {
+  position: fixed;
+  bottom: -40px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: floatUp 6s linear forwards;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(.7); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-110vh) rotate(360deg) scale(1.4); opacity: 0; }
+}
+.card {
+  animation: cardGlow 3s ease-in-out infinite alternate;
+}
+@keyframes cardGlow {
+  from { box-shadow: 0 0 12px #ff4da633; }
+  to { box-shadow: 0 0 30px #ff4da688, 0 0 50px #8b2bff33; }
+}
+</style>
+<script>
+(function () {
+  const symbols = ["❤️", "💖", "✨", "💗", "⭐"];
+  function createMagic() {
+    const el = document.createElement("span");
+    el.className = "magic-heart";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (14 + Math.random() * 20) + "px";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 6000);
+  }
+  setInterval(createMagic, 650);
+})();
+</script>
