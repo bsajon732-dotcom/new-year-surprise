@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year Surprise ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;min-height:100vh;
+ font-family:Arial,sans-serif;color:white;text-align:center;
+ background:linear-gradient(135deg,#160d38,#7b176d,#f05b78);
+}
+.card{
+ max-width:460px;margin:20px auto;padding:24px;
+ background:#ffffff18;border:1px solid #ffffff55;
+ border-radius:24px;box-shadow:0 12px 35px #0004;
+}
+h1{color:#ffe6a7}
+input,textarea{
+ width:100%;padding:13px;margin:8px 0;
+ border:0;border-radius:12px;font-size:16px;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ padding:13px 18px;margin:7px;border:0;
+ border-radius:25px;background:#ffe6a7;
+ color:#57204f;font-weight:bold;font-size:15px;
+}
+#result{overflow-wrap:anywhere;line-height:1.8}
+.hidden{display:none}
+.heart{font-size:45px}
+</style>
+</head>
+<body>
+<div class="card" id="creator">
+ <div class="heart">💖</div>
+ <h1>নতুন বছরের সারপ্রাইজ</h1>
+ <p>প্রিয় মানুষের জন্য তৈরি করুন একটি বিশেষ শুভেচ্ছা 🎁</p>
+
+ <input id="name" placeholder="যার জন্য, তার নাম লিখুন">
+ <input id="relation" placeholder="সম্পর্ক: দাদা, বন্ধু, মনা পিসি...">
+ <textarea id="wish" placeholder="আপনার মনের কথা ও শুভেচ্ছা লিখুন"></textarea>
+
+ <button onclick="makeLink()">🔗 সারপ্রাইজ লিংক তৈরি করুন</button>
+ <div id="result" class="hidden">
+  <p>🎉 আপনার লিংক তৈরি হয়েছে!</p>
+  <p id="url"></p>
+  <button onclick="copyLink()">লিংক কপি করুন</button>
+  <p id="status"></p>
+ </div>
+</div>
+
+<div class="card hidden" id="surprise">
+ <div class="heart">🎆💖🎆</div>
+ <h1 id="greeting">শুভ নববর্ষ!</h1>
+ <p id="relationText"></p>
+ <p id="personalWish"></p>
+ <p>নতুন বছর তোমার জীবনে বয়ে আনুক সুখ, শান্তি ও ভালোবাসা। ✨</p>
+ <div class="heart">❤️🎁❤️</div>
+ <p>ইতি, তোমার প্রিয়জন</p>
+</div>
+
+<script>
+const params=new URLSearchParams(location.search);
+const recipient=params.get("name");
+const personal=params.get("wish");
+const relation=params.get("relation");
+
+if(recipient){
+ document.getElementById("creator").classList.add("hidden");
+ document.getElementById("surprise").classList.remove("hidden");
+ document.getElementById("greeting").textContent="শুভ নববর্ষ, "+recipient+"! ❤️";
+ document.getElementById("relationText").textContent=
+ relation ? "আমার প্রিয় "+relation+"-এর জন্য 💖" : "তোমার জন্য একটি বিশেষ সারপ্রাইজ";
+ document.getElementById("personalWish").textContent=
+ personal || "তোমার নতুন বছর আনন্দে ভরে উঠুক।";
+}
+
+let generatedLink="";
+
+function makeLink(){
+ const name=document.getElementById("name").value.trim();
+ const relation=document.getElementById("relation").value.trim();
+ const wish=document.getElementById("wish").value.trim();
+
+ if(!name){
+  alert("আগে প্রিয় মানুষটির নাম লিখুন!");
+  return;
+ }
+
+ const link=new URL(location.href);
+ link.search="";
+ link.searchParams.set("name",name);
+ if(relation)link.searchParams.set("relation",relation);
+ if(wish)link.searchParams.set("wish",wish);
+
+ generatedLink=link.href;
+ document.getElementById("url").textContent=generatedLink;
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("status").textContent="";
+}
+
+async function copyLink(){
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(generatedLink);
+  }else{
+   const box=document.createElement("textarea");
+   box.value=generatedLink;
+   document.body.appendChild(box);
+   box.select();
+   const ok=document.execCommand("copy");
+   box.remove();
+   if(!ok)throw new Error("Copy failed");
+  }
+  document.getElementById("status").textContent="✅ লিংক কপি হয়েছে!";
+ }catch(e){
+  document.getElementById("status").textContent=
+   "লিংকটি চেপে ধরে কপি করুন।";
+ }
+}
+</script>
+</body>
+  </html>
