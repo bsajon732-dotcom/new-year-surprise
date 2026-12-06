@@ -122,6 +122,148 @@ async function copyLink(){
 }
 </script>
 </body>
+ <style>
+#gift-surprise {
+  text-align: center;
+  padding: 28px 12px;
+  margin: 20px 0;
+  color: white;
+  border-radius: 22px;
+  background: radial-gradient(circle, #68205e, #130d35);
+  overflow: hidden;
+}
+#gift-box {
+  position: relative;
+  margin: 35px auto 20px;
+  width: 130px;
+  height: 105px;
+  cursor: pointer;
+  perspective: 500px;
+}
+#gift-lid {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: -8px;
+  width: 146px;
+  height: 32px;
+  border-radius: 7px;
+  background: #ffcf45;
+  border-bottom: 5px solid #d98a16;
+  transition: transform .8s;
+}
+#gift-body {
+  position: absolute;
+  bottom: 0;
+  width: 130px;
+  height: 78px;
+  border-radius: 5px 5px 12px 12px;
+  background: #e52b56;
+  border: 2px solid #ffd65a;
+  box-sizing: border-box;
+}
+#gift-body:after, #gift-lid:after {
+  content: "";
+  position: absolute;
+  left: 43%;
+  top: 0;
+  width: 18%;
+  height: 100%;
+  background: #ffdf66;
+}
+#gift-bow {
+  position: absolute;
+  z-index: 3;
+  top: -23px;
+  left: 42px;
+  color: #ffe77c;
+  font-size: 35px;
+  transition: transform .8s;
+}
+#gift-surprise.open #gift-lid {
+  transform: translateY(-48px) rotate(-15deg);
+}
+#gift-surprise.open #gift-bow {
+  transform: translateY(-48px) rotate(25deg);
+}
+#gift-message {
+  display: none;
+  animation: appear 1s ease both;
+}
+#gift-surprise.open #gift-message {
+  display: block;
+}
+#gift-surprise.open #gift-box {
+  animation: bounce .8s ease;
+}
+#gift-surprise button {
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 25px;
+  background: #ffdc67;
+  color: #42103c;
+  font-size: 16px;
+  font-weight: bold;
+}
+#gift-confetti {
+  font-size: 25px;
+  letter-spacing: 5px;
+  animation: sparkle 1.2s infinite alternate;
+}
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bounce {
+  50% { transform: scale(1.12); }
+}
+@keyframes sparkle {
+  to { transform: translateY(-6px); }
+}
+</style>
+
+<div id="gift-surprise">
+  <h2>🎁 তোমার জন্য একটি উপহার 🎁</h2>
+  <p>বক্সে চাপ দাও, অপেক্ষা করছে তোমার সারপ্রাইজ!</p>
+
+  <div id="gift-box" role="button" tabindex="0"
+       aria-label="উপহারের বাক্স খোলো">
+    <div id="gift-lid"></div>
+    <div id="gift-bow">🎀</div>
+    <div id="gift-body"></div>
+  </div>
+
+  <button id="open-gift">🎁 উপহার খোলো</button>
+
+  <div id="gift-message">
+    <div id="gift-confetti">✨ 🎉 💖 🎊 ✨</div>
+    <h2>🎆 শুভ নববর্ষ! 🎆</h2>
+    <p>নতুন বছর তোমার জীবনে বয়ে আনুক সুখ, শান্তি, ভালোবাসা ও অসংখ্য সুন্দর মুহূর্ত।</p>
+    <p>💖 তুমি সবার কাছে বিশেষ একজন! 💖</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  const area = document.getElementById('gift-surprise');
+  const box = document.getElementById('gift-box');
+  const button = document.getElementById('open-gift');
+
+  function openGift() {
+    area.classList.add('open');
+    button.textContent = '💖 সারপ্রাইজ খুলে গেছে!';
+  }
+
+  box.addEventListener('click', openGift);
+  box.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openGift();
+    }
+  });
+  button.addEventListener('click', openGift);
+})();
+</script>
  <!-- New Year Surprise Features -->
 <div id="surprise-extra" style="text-align:center;padding:20px;background:linear-gradient(135deg,#160b35,#54145f);color:white;border-radius:20px;margin:15px;">
   <h2>🎁 তোমার জন্য সারপ্রাইজ 🎁</h2>
