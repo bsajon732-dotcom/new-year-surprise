@@ -122,6 +122,50 @@ async function copyLink(){
 }
 </script>
 </body>
+ <!-- New Year Surprise Features -->
+<div id="surprise-extra" style="text-align:center;padding:20px;background:linear-gradient(135deg,#160b35,#54145f);color:white;border-radius:20px;margin:15px;">
+  <h2>🎁 তোমার জন্য সারপ্রাইজ 🎁</h2>
+  <p>একটি ছবি বেছে নাও এবং নিজের পছন্দের গান চালাও!</p>
+
+  <label for="myPhoto">📸 ছবি বেছে নাও</label><br><br>
+  <input id="myPhoto" type="file" accept="image/*"><br><br>
+  <img id="photoPreview" alt="তোমার ছবি" style="display:none;max-width:100%;max-height:300px;border-radius:15px;">
+
+  <hr style="margin:20px 0;">
+
+  <label for="mySong">🎵 গান বেছে নাও</label><br><br>
+  <input id="mySong" type="file" accept="audio/*"><br><br>
+  <audio id="songPlayer" controls style="max-width:100%;"></audio>
+
+  <h2>✨ শুভ নববর্ষ ✨</h2>
+  <p>নতুন বছর তোমার জীবনে আনন্দ, ভালোবাসা ও সুন্দর মুহূর্ত নিয়ে আসুক। ❤️</p>
+</div>
+
+<script>
+const photoInput = document.getElementById('myPhoto');
+const photoPreview = document.getElementById('photoPreview');
+const songInput = document.getElementById('mySong');
+const songPlayer = document.getElementById('songPlayer');
+
+let photoURL = '';
+let songURL = '';
+
+photoInput.addEventListener('change', function () {
+  if (!this.files || !this.files[0]) return;
+  if (photoURL) URL.revokeObjectURL(photoURL);
+  photoURL = URL.createObjectURL(this.files[0]);
+  photoPreview.src = photoURL;
+  photoPreview.style.display = 'block';
+});
+
+songInput.addEventListener('change', function () {
+  if (!this.files || !this.files[0]) return;
+  if (songURL) URL.revokeObjectURL(songURL);
+  songURL = URL.createObjectURL(this.files[0]);
+  songPlayer.src = songURL;
+  songPlayer.play().catch(() => {});
+});
+</script>
   </html>
   <style>
 /* Floating hearts and glowing stars */
